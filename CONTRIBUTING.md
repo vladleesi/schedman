@@ -2,6 +2,17 @@
 
 Bug reports and ideas are welcome in [issues](https://github.com/vladleesi/schedman/issues). For anything about security, see [SECURITY.md](SECURITY.md) first. Before a larger change, open an issue, because some choices are deliberate and written down in [Decisions](docs/design.md).
 
+## Where things are
+
+| Where | What |
+| --- | --- |
+| `schedmen/web.py` | Every address, and the checks in front of them |
+| `schedmen/posts.py` | Drafts, planning, editing and what can be done with a post |
+| `schedmen/worker.py` | The only place that sends. States, retries and recovery |
+| `schedmen/networks.py`, `link.py` | What each network wants, sign-in and renewal |
+| `schedmen/store.py`, `schema.sql` | SQLite, sealing and the key |
+| `schedmen/static/` | The pages. Plain ES modules, no build step |
+
 ## Your change
 
 1. Branch from `main` and open a pull request. `main` only takes changes that way.

@@ -22,20 +22,22 @@ Schedmen plans your posts for **X, Bluesky, Threads and LinkedIn** and runs on y
 
 <table>
   <tr>
-    <td width="25%" valign="top">
-      <picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/drafts-dark.webp"><img src="docs/images/drafts-light.webp" alt=""></picture>
+    <td width="50%" valign="top">
+      <picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/drafts-dark.webp"><img src="docs/images/drafts-light.webp" width="224" alt=""></picture>
       <br><b>Write once</b><br>One text for all, or a different one for each network. You see how it will look.
     </td>
-    <td width="25%" valign="top">
-      <picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/next-dark.webp"><img src="docs/images/next-light.webp" alt=""></picture>
+    <td width="50%" valign="top">
+      <picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/next-dark.webp"><img src="docs/images/next-light.webp" width="224" alt=""></picture>
       <br><b>It goes by itself</b><br>Pick a time, or a time for each network. Move, pause or cancel until it leaves.
     </td>
-    <td width="25%" valign="top">
-      <picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/check-dark.webp"><img src="docs/images/check-light.webp" alt=""></picture>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/check-dark.webp"><img src="docs/images/check-light.webp" width="224" alt=""></picture>
       <br><b>No posting twice</b><br>When a network doesn't answer, Schedmen asks you to look. It never guesses.
     </td>
-    <td width="25%" valign="top">
-      <picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/prices-dark.webp"><img src="docs/images/prices-light.webp" alt=""></picture>
+    <td width="50%" valign="top">
+      <picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/prices-dark.webp"><img src="docs/images/prices-light.webp" width="224" alt=""></picture>
       <br><b>You set the limit</b><br>X charges for each post. You see the price first, and posting to X stops at your limit.
     </td>
   </tr>
@@ -107,22 +109,11 @@ $env:SCHEDMEN_PRACTICE="1"; $env:SCHEDMEN_DATA="data/practice"; .\.venv\Scripts\
 
 ## More
 
-| | |
-| --- | --- |
-| [Running it](docs/operations.md) | On a server with https, settings, backups, updates and problems |
-| [Decisions](docs/design.md) | How it is built, how it protects your accounts, and why |
-| [Changes](CHANGELOG.md) | What is new in each version |
-| [Contributing](CONTRIBUTING.md) | How to run the checks and send a change |
-| [Security](SECURITY.md) | How to report a problem privately |
-
-| Where | What |
-| --- | --- |
-| `schedmen/web.py` | Every address, and the checks in front of them |
-| `schedmen/posts.py` | Drafts, planning, editing and what can be done with a post |
-| `schedmen/worker.py` | The only place that sends. States, retries and recovery |
-| `schedmen/networks.py`, `link.py` | What each network wants, sign-in and renewal |
-| `schedmen/store.py`, `schema.sql` | SQLite, sealing and the key |
-| `schedmen/static/` | The pages. Plain ES modules, no build step |
+- [Running it](docs/operations.md): on a server with https, settings, backups, updates and problems
+- [Decisions](docs/design.md): how it is built, how it protects your accounts, and why
+- [Changes](CHANGELOG.md): what is new in each version
+- [Contributing](CONTRIBUTING.md): how to run the checks and send a change
+- [Security](SECURITY.md): how to report a problem privately
 
 ## Licence
 
