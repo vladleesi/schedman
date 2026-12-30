@@ -309,6 +309,8 @@ test('nothing sticks out of its place at any width', async ({ page, site }) => {
     await page.goto(site.origin + screen);
     await expect(page.locator('main h1')).toBeVisible();
     await expect(page.locator('.ghost')).toHaveCount(0);
+    // The test posts are usually from today, and other days need more room.
+    await page.evaluate(() => { for (const day of document.querySelectorAll('.queue td:first-child .soft')) day.textContent = 'Wed, Dec 30'; });
     await inside(page, screen, WIDTHS);
   }
 });
