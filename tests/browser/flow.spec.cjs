@@ -114,6 +114,30 @@ test('one text per network, a time per network, and problems that say what to do
   await expect(page.locator('tbody')).toContainText('10:15');
 });
 
+test('an answer that was cut off is not taken for an empty one, and leaving a page is not a problem', async ({ page, site }) => {
+  await signIn(page, site, '/write');
+  // Browsers say AbortError when the reader leaves the page, and something else when the connection breaks.
+  for (const [name, complaints] of [['NetworkError', 1], ['AbortError', 0]]) {
+    await page.goto(site.origin + '/write');
+    await page.getByLabel('Your text').fill(`Cut off by ${name}`);
+    await saved(page);
+    await page.evaluate((reason) => {
+      const real = window.fetch;
+      window.fetch = (address, options) => {
+        if (address !== '/api/me') return real(address, options);
+        window.fetch = real;
+        window.cut = true;
+        return Promise.resolve(Object.assign(new Response(), { json: () => Promise.reject(new DOMException('Cut off', reason)) }));
+      };
+    }, name);
+    await go(page).click();
+    await expect(page.getByRole('heading', { name: 'All set!' })).toBeVisible();
+    await page.waitForFunction(() => window.cut);
+    await expect(page.getByText('We couldn’t reach Schedmen')).toHaveCount(complaints);
+    await expect(page.getByText('Something went wrong')).toHaveCount(0);
+  }
+});
+
 test('posts right now after a question, and the result arrives by itself', async ({ page, site }) => {
   await signIn(page, site, '/write');
   await page.getByLabel('Your text').fill('Right now, please');
