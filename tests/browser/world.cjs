@@ -41,6 +41,8 @@ async function signIn(page, site, to = '/') {
   await page.getByLabel('Password', { exact: true }).fill(PASSWORD);
   await page.getByRole('button', { name: 'Sign in' }).click();
   await expect(page.getByRole('navigation', { name: 'Main' })).toBeVisible();
+  // Leaving while the first page still loads its code cancels that, and Safari's engine reports it as an error.
+  await expect(page.locator('main h1')).toBeVisible();
 }
 const press = (scope, name) => scope.getByRole('button', { name, exact: true }).click();
 const saved = (page) => expect(page.getByText(/^Saved at/)).toBeVisible();
