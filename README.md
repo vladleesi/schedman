@@ -107,6 +107,17 @@ $env:SCHEDMEN_PRACTICE="1"; $env:SCHEDMEN_DATA="data/practice"; .\.venv\Scripts\
 - **X costs about $0.015 a post**, or $0.20 with a link. You pay X, not us.
 - **This is an early version.** Only a text post to Bluesky was tried with a real account. Send something harmless to each network first. [What was tested, and what wasn't](docs/verification.md).
 
+## Roadmap
+
+| When | Network | Good to know |
+| --- | --- | --- |
+| **Now** | X, Bluesky, Threads, LinkedIn | Only Bluesky was tried with a real account so far |
+| **Next** | Mastodon | Works with any server, no company has to approve it |
+| **Later** | Facebook Pages, Instagram | An app registered with Meta. Instagram only lets professional accounts post this way |
+| **Later** | Reddit | Its own title and community for each post |
+
+There are no dates yet. Miss a network? [Open an issue](https://github.com/vladleesi/schedman/issues).
+
 ## More
 
 - [Running it](docs/operations.md): on a server with https, settings, backups, updates and problems

@@ -78,7 +78,7 @@ The newest two versions of Chrome, Edge, Firefox and Safari. Text follows the si
 
 ## Different from the canvas or the requirements
 
-- **Four networks, not sixteen.** The requirements ask for these four first. Mastodon, Facebook, Instagram and Reddit are marked optional for later, and the rest appear only on the canvas. The link page says plainly that they aren't in this version.
+- **Four networks, not sixteen.** The requirements ask for these four first. Mastodon, Facebook, Instagram and Reddit are marked optional for later, and the rest appear only on the canvas. The link page says plainly that they aren't in this version. Mastodon comes first, because no company has to approve the app. The [roadmap](../README.md#roadmap) has the order.
 - **LinkedIn company pages** are planned for after the first version in the requirements, and need LinkedIn's approval first.
 - **Profiles have no picture or letter.** The requirements ask for one, but it only repeated the name in one menu, so it was removed. The database still has its empty column.
 - **Links are checked for shape only.** The requirements put opening them after the first version. It would let the server be sent to private addresses, so it needs its own protection first.
