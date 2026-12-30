@@ -1,0 +1,11 @@
+# What Schedmen itself uses. requirements.txt is made from this, with every package and its fingerprints:
+# uv pip compile requirements.in --universal --python-version 3.14 --generate-hashes --no-header --no-annotate -o requirements.txt
+cryptography
+flask
+httpx
+itsdangerous
+pillow
+regex
+tzdata
+waitress
+werkzeug

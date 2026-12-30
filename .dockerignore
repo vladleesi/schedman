@@ -1,0 +1,5 @@
+# Only what the image needs. Data, keys and local settings can never slip in.
+*
+!requirements.txt
+!schedmen
+**/__pycache__

@@ -1,0 +1,50 @@
+# Gets and renews the certificate by itself. Addresses in the log would hold sign-in codes, so there is no access log
+# and errors leave them out.
+{
+	log default {
+		format filter {
+			wrap json
+			fields {
+				request>uri delete
+				request>headers delete
+			}
+		}
+	}
+	servers {
+		timeouts {
+			read_header 10s
+			read_body 2m
+			idle 2m
+		}
+	}
+}
+
+{$SCHEDMEN_ORIGIN} {
+	# Pieces of pictures and videos. They have their own few connections, so slow ones can't hold up the rest.
+	@piece {
+		method PUT
+		path /api/media/*
+	}
+	handle @piece {
+		request_body {
+			max_size 4MiB
+		}
+		reverse_proxy {$SCHEDMEN_UPSTREAM:127.0.0.1:8787} {
+			header_up X-Forwarded-For {remote_host}
+			transport http {
+				max_conns_per_host 12
+			}
+		}
+	}
+	handle {
+		request_body {
+			max_size 256KB
+		}
+		reverse_proxy {$SCHEDMEN_UPSTREAM:127.0.0.1:8787} {
+			# The visitor's address is written here, so nobody can make one up to get around the sign-in limit.
+			header_up X-Forwarded-For {remote_host}
+			# A slow visitor waits here, not in Schedmen.
+			request_buffers 256KB
+		}
+	}
+}

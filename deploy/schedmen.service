@@ -1,0 +1,43 @@
+[Unit]
+Description=Schedmen, plans and sends social posts
+Wants=network-online.target
+After=network-online.target time-sync.target
+
+[Service]
+User=schedmen
+Group=schedmen
+WorkingDirectory=/opt/schedmen
+EnvironmentFile=/etc/schedmen/schedmen.env
+Environment=PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 SCHEDMEN_DATA=/var/lib/schedmen
+ExecStart=/opt/schedmen/.venv/bin/python -m schedmen serve
+Restart=always
+RestartSec=3
+# A post that is being sent gets time to finish.
+TimeoutStopSec=90
+UMask=0077
+StateDirectory=schedmen
+StateDirectoryMode=0700
+ReadWritePaths=/var/backups/schedmen
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+ProtectClock=yes
+ProtectProc=invisible
+RestrictSUIDSGID=yes
+RestrictNamespaces=yes
+LockPersonality=yes
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+SystemCallArchitectures=native
+SystemCallFilter=@system-service
+CapabilityBoundingSet=
+LimitCORE=0
+MemoryMax=768M
+TasksMax=100
+
+[Install]
+WantedBy=multi-user.target
