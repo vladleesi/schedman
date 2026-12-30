@@ -43,7 +43,7 @@ sudo .venv/bin/python -m pip install --only-binary=:all: -r requirements.txt
 sudo install -d -m 700 -o schedmen -g schedmen /etc/schedmen /var/lib/schedmen /var/backups/schedmen
 sudo install -m 644 deploy/schedmen.env.example /etc/schedmen/schedmen.env
 sudoedit /etc/schedmen/schedmen.env
-sudo -u schedmen env $(grep -v '^#' /etc/schedmen/schedmen.env | xargs) SCHEDMEN_DATA=/var/lib/schedmen .venv/bin/python -m schedmen check
+sudo -u schedmen env $(sudo grep -v '^#' /etc/schedmen/schedmen.env | xargs) SCHEDMEN_DATA=/var/lib/schedmen .venv/bin/python -m schedmen check
 sudo install -m 644 deploy/schedmen.service /etc/systemd/system/
 sudo systemctl daemon-reload
 sudo systemctl enable --now schedmen
