@@ -53,7 +53,7 @@ export async function work(button, action) {
   try {
     return await action();
   } catch (error) {
-    if (error.name !== 'AbortError') complain(error);
+    complain(error);
     return undefined;
   } finally {
     clearTimeout(timer);
@@ -88,7 +88,10 @@ export function toast(words, { undo, bad = false, seconds = undo ? 10 : 5, label
   start();
   return close;
 }
+// Leaving a page cancels what it still asks for. Nobody needs to hear about that.
+export const cancelled = (error) => error?.name === 'AbortError';
 export const complain = (error) => {
+  if (cancelled(error)) return;
   if (!(error instanceof Error) || error.status === undefined) console.error(error);
   if (['setup', 'signed out'].includes(error.kind)) return;
   toast(error.status === undefined ? 'Something went wrong on this page. Reload it.' : error.message, { bad: true });

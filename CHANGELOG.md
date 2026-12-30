@@ -2,7 +2,7 @@
 
 Versions follow [Semantic Versioning](https://semver.org). Before 1.0.0, a new minor version may change settings or stored data, and its entry says what to do.
 
-## 0.1.0, December 29, 2026
+## 0.1.0, December 30, 2026
 
 The first release.
 

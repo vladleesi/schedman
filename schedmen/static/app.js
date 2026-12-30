@@ -1,6 +1,6 @@
 // Starts the page: who is signed in, which screen is open, and whether anything changed on the server.
 import { get, post, onSignedOut } from './api.js';
-import { h, art, icon, link, button, textButton, toasts, toast, complain, show, waiting, empty } from './ui.js';
+import { h, art, icon, link, button, textButton, toasts, toast, complain, cancelled, show, waiting, empty } from './ui.js';
 import { rehearsal, plural } from './words.js';
 import { dayName, wall, span } from './time.js';
 
@@ -110,6 +110,7 @@ export async function open({ keep = false } = {}) {
 }
 
 function failed(target, error, again) {
+  if (cancelled(error)) return;
   if (!error.status && error.status !== 0) console.error(error);
   const gone = error.status === 404, offline = error.status === 0;
   const number = error.data?.number;
@@ -184,7 +185,7 @@ document.addEventListener('click', (event) => {
 addEventListener('popstate', () => { if (!door) open(); });
 addEventListener('online', () => app.me && drawBanners());
 addEventListener('offline', () => app.me && drawBanners());
-addEventListener('unhandledrejection', (event) => { event.preventDefault(); if (event.reason?.name !== 'AbortError') complain(event.reason); });
+addEventListener('unhandledrejection', (event) => { event.preventDefault(); complain(event.reason); });
 document.addEventListener('visibilitychange', () => { if (!document.hidden && app.me && !door) pulse(); });
 onSignedOut(showDoor);
 start();

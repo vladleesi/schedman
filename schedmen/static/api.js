@@ -10,14 +10,10 @@ const listeners = new Set();
 export const onSignedOut = (listener) => listeners.add(listener);
 
 async function answer(request) {
-  let response;
-  try {
-    response = await request;
-  } catch (error) {
-    if (error.name === 'AbortError') throw error;
-    throw new ApiError('We couldn’t reach Schedmen. Try again.', 0, { kind: 'offline' });
-  }
-  const data = await response.json().catch(() => ({}));
+  const lost = (error) => { throw error.name === 'AbortError' ? error : new ApiError('We couldn’t reach Schedmen. Try again.', 0, { kind: 'offline' }); };
+  const response = await request.catch(lost);
+  // An answer that was cut off must not pass for an empty one.
+  const data = await response.json().catch((error) => response.ok ? lost(error) : {});
   if (response.ok) return data;
   if (response.status === 401 && ['setup', 'signed out'].includes(data.kind)) listeners.forEach((listener) => listener(data.kind));
   throw new ApiError(data.error || 'Something went wrong here. Try again.', response.status, data);

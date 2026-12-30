@@ -39,6 +39,8 @@ GitHub runs all of this again, with a Docker image, a Linux service and scans fo
 
 `requirements.in` lists what Schedmen uses directly. The command at its top makes `requirements.txt`, with every package and its fingerprint. A new package needs a good reason.
 
+Renovate lists new versions and known vulnerabilities in the Dependency Dashboard issue. It opens no pull requests by itself.
+
 ## Releases
 
 Changes for a release gather on a branch such as `release/0.2.0`. It sets the version in `schedmen/__init__.py` and adds a dated entry to `CHANGELOG.md`. After the merge into `main`, GitHub checks that commit again, tags it and publishes the release.
