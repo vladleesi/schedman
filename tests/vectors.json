@@ -1,0 +1,11 @@
+[
+ {"text": "Hello", "count": {"x": 5, "bluesky": 5, "threads": 5, "linkedin": 5}, "link": false},
+ {"text": "👨‍👩‍👧 ok", "count": {"x": 5, "bluesky": 4, "threads": 21, "linkedin": 11}, "link": false},
+ {"text": "日本", "count": {"x": 4, "bluesky": 2, "threads": 2, "linkedin": 2}, "link": false},
+ {"text": "see https://example.com/a/very/long/path/that/goes/on, ok", "count": {"x": 31}, "link": true},
+ {"text": "go example.com now", "count": {"x": 30, "bluesky": 18}, "link": true},
+ {"text": "mail me@example.com or read file.txt e.g. end.Next", "count": {"x": 50}, "link": false},
+ {"text": "(https://en.wikipedia.org/wiki/Clock_(face))", "count": {"x": 25}, "link": true},
+ {"text": "cafe\u0301 🇲🇽", "count": {"x": 7, "bluesky": 6, "threads": 14, "linkedin": 10}, "link": false},
+ {"text": "a\nb\n\nc", "count": {"x": 6, "bluesky": 6, "threads": 6, "linkedin": 6}, "link": false}
+]

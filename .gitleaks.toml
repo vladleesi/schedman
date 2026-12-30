@@ -1,0 +1,8 @@
+[extend]
+useDefault = true
+
+[[allowlists]]
+description = "The name of an encryption method in an installed guide, not a key"
+condition = "AND"
+paths = ['''^\.agents/skills/modern-web-guidance/guides/security/client-side-encryption\.md$''']
+regexes = ['''MLKEM768-X25519''']

@@ -1,0 +1,38 @@
+name: Release
+
+# A merge into main is checked again as it is. If its version has no release yet, this makes the tag and the release.
+on:
+  push:
+    branches: [main]
+
+permissions: {}
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  checks:
+    name: Checks
+    # actionlint 1.7.12 does not know the newer "$/" form yet. Both run the same commit.
+    uses: ./.github/workflows/checks.yml # zizmor: ignore[self-repository]
+    permissions:
+      contents: read
+
+  release:
+    name: Tag and release
+    needs: checks
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: write # Creates the tag and the release.
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.14.11"
+      - run: python .github/release.py
+        env:
+          GH_TOKEN: ${{ github.token }}

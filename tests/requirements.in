@@ -1,0 +1,3 @@
+# Checks for the code and the workflows. requirements.txt next to this is made the same way as the one above it.
+ruff
+zizmor

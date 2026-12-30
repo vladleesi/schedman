@@ -1,0 +1,15 @@
+# Security and dependencies
+
+- Use safe DOM sinks, a restrictive content security policy, secure cookie
+  attributes and CSRF defenses where appropriate. Decide whether and where
+  authenticated responses may be cached. Never rely on browser storage to
+  protect secrets.
+- Verify rights to use and redistribute copied code, assets and data separately
+  from the project license. Record provenance, licenses and required notices
+  through project mechanisms.
+- Generate data derived from external standards with a checked-in script from
+  a pinned, hash-verified source, and check it for drift in the project's
+  automated checks where it has them.
+- Prioritize exploitable vulnerabilities and affected deployments. Reuse
+  existing checks. Propose a new scanner only for a specific risk or coverage
+  gap. Avoid duplicate checks and unnecessary configuration.

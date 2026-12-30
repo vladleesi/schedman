@@ -1,0 +1,7 @@
+# One entry per accepted finding, with a reason and the last day it counts. After that day the check fails again.
+
+# Pillow 13.0.0. The last day it counts is January 9, 2027. Pillow 13.1.0 has the repair.
+[[IgnoredVulns]]
+id = "GHSA-rr9w-vmjp-9cg9"
+ignoreUntil = 2027-01-10T00:00:00Z
+reason = "Only ImageMath is affected. Schedmen doesn't use it, and ruff.toml forbids it. The owner accepted this on December 29, 2026."
