@@ -1,6 +1,6 @@
 # What was tested
 
-For version 0.1.0, December 29, 2026. The same checks run on GitHub for every pull request, and again on `main` before a release. No automatic test contacts a real network. By hand, one post went to Bluesky, and Bluesky confirmed it.
+For version 0.1.0, December 30, 2026. The same checks run on GitHub for every pull request, and again on `main` before a release. No automatic test contacts a real network. By hand, one post went to Bluesky, and Bluesky confirmed it.
 
 ## Automatic checks
 
