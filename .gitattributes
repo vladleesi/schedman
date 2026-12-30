@@ -1,0 +1,7 @@
+* text=auto eol=lf
+*.woff2 binary
+*.png binary
+*.webp binary
+# Installed skills are compared with their recorded hashes, so Git must not touch a byte.
+.agents/skills/** -text linguist-vendored
+docs/agent-guidance/** linguist-documentation

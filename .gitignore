@@ -1,0 +1,16 @@
+# Your posts, keys and backups. Never commit them.
+data/
+.env*
+*.sqlite*
+*.key
+*.bak
+
+.venv/
+__pycache__/
+*.pyc
+.ruff_cache/
+.coverage
+node_modules/
+test-results/
+playwright-report/
+.claude/settings.local.json
