@@ -75,7 +75,7 @@ def forgive(db, address, kind):
 
 def email(value):
     value = text(value, 254, what="email").strip()
-    require(re.fullmatch(r"[^@\s]+@[^@\s][^@\s.]*\.[^@\s]+", value),
+    require(re.fullmatch(r"^[^@\s]+@[^@\s][^@\s.]*\.[^@\s]+", value),
             "This email looks incomplete. It should look like name@example.com.", kind="email")
     return value
 
