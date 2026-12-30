@@ -13,7 +13,8 @@ For version 0.1.0, December 29, 2026. The same checks run on GitHub for every pu
 | Speed | The limits in the table below, with 5,500 posts |
 | Docker image | Built and used behind the supplied proxy with https: certificate, security headers, setup, no root, memory limit, backup, stop and restore |
 | Linux service | The steps for a server without Docker, as written in [Running Schedmen](operations.md) |
-| Security scans | Unsafe patterns in the code, mistakes in the workflows, secrets in any commit, and known vulnerabilities in packages and in the image. GitHub's CodeQL reads the Python and JavaScript |
+| Security scans | Unsafe patterns in the code, mistakes in the workflows, secrets in any commit, and known vulnerabilities in packages and in the image. |
+| CodeQL | GitHub's search for security mistakes in the Python, the JavaScript and the workflows. GitHub runs it apart from the checks above, once `main` has the code. Before 0.1.0 it ran on a computer |
 | Character counts | The page and the server count the same examples the same way |
 
 The browser tests need a computer that isn't busy. With four at a time on a busy one, some ran out of time before the program had started.
