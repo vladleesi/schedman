@@ -28,7 +28,7 @@ A separate review tried to break in and found no way around sign-in, no way to r
 - 600 unfinished requests through the supplied proxy settings, with Caddy 2.11.9: other visitors still got an answer in under 0.05 seconds.
 - The largest pictures need at most 362 MB of memory in total.
 
-Known problems in packages: Pillow 13.0.0 has one advisory, [GHSA-rr9w-vmjp-9cg9](https://github.com/advisories/GHSA-rr9w-vmjp-9cg9), of moderate severity. No fixed version exists yet. It is about `ImageMath`, which Schedmen doesn't use, and a check stops anyone from adding it.
+Known problems in packages: Pillow 13.0.0 has one advisory, [GHSA-rr9w-vmjp-9cg9](https://github.com/advisories/GHSA-rr9w-vmjp-9cg9), of moderate severity. It is about `ImageMath`, which Schedmen doesn't use, and a check stops anyone from adding it. The repair comes with Pillow 13.1.0, planned for January 2, 2027. The owner accepted the advisory until January 9, 2027. After that day the check fails until Pillow is updated.
 
 ## Speed
 
