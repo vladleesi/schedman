@@ -1,0 +1,28 @@
+{
+  "skills": {
+    "a11y-debugging": {
+      "source": "ChromeDevTools/chrome-devtools-mcp",
+      "commit": "926947a31681253ff8630990582988e2a820ab73",
+      "path": "skills/a11y-debugging",
+      "sha256": "fb648bce1eba671d3f9e0e56da652f2d7f170cf660be472ddc0a697b293a676b"
+    },
+    "chrome-devtools": {
+      "source": "ChromeDevTools/chrome-devtools-mcp",
+      "commit": "926947a31681253ff8630990582988e2a820ab73",
+      "path": "skills/chrome-devtools",
+      "sha256": "fa9c5d1734a92e213fabc488d3a575b87f9de76323d031e000bdc90daae0f6d3"
+    },
+    "debug-optimize-lcp": {
+      "source": "ChromeDevTools/chrome-devtools-mcp",
+      "commit": "926947a31681253ff8630990582988e2a820ab73",
+      "path": "skills/debug-optimize-lcp",
+      "sha256": "202bc15f08f76d1b3119a08f7832904cbe5d9b5957b69a62f5e4dbdc5f80b024"
+    },
+    "modern-web-guidance": {
+      "source": "GoogleChrome/modern-web-guidance",
+      "commit": "f86bda736bdb4cf7391e097b74adb0c2c8b700d0",
+      "path": "skills/modern-web-guidance",
+      "sha256": "d3c82907a80ab5edfc0209f26740b6e7f818d5423fa4e51d46de5ccbf2a95f34"
+    }
+  }
+}
