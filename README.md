@@ -22,7 +22,7 @@ Schedmen plans your posts for **X, Bluesky, Threads and LinkedIn** and runs on y
 
 ## What it does
 
-Write, check, choose a time. Then you can close the browser: Schedmen sends the post itself, as long as the computer it runs on is on.
+Write, check, choose a time. Then you can close the browser: Schedmen sends the post itself, as long as its computer stays on.
 
 <table>
   <tr>
