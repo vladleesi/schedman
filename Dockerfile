@@ -1,5 +1,5 @@
 # The digest pins the exact image that was reviewed. Update the tag and the digest together.
-FROM python:3.14.11-slim-trixie@sha256:6d1ef73b35eb9aa9e2e268517bc82e2e8ec7a74dbac397b46c70b020331084d0
+FROM python:3.15.2-slim-trixie@sha256:08a4c22c92b79ec821a7ad49768480039ee5b7accac3955228e75366e30abc8e
 
 ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 \
     SCHEDMEN_HOST=0.0.0.0 SCHEDMEN_DATA=/data SCHEDMEN_KEY_FILE=/key/master.key SCHEDMEN_BACKUPS=/backups
