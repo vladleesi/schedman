@@ -1,0 +1,194 @@
+name: Checks
+
+on:
+  pull_request:
+  workflow_call:
+  schedule:
+    # New vulnerabilities appear without any change here.
+    - cron: "17 5 * * 1"
+
+permissions: {}
+
+concurrency:
+  group: checks-${{ github.event_name }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  code:
+    name: Code, workflows and secrets
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.14.11"
+      - run: |
+          python -m pip install --disable-pip-version-check --only-binary=:all: -r tests/requirements.txt
+      - run: .github/tools.sh "$RUNNER_TEMP/tools" actionlint gitleaks
+      - name: Python mistakes and unsafe patterns
+        run: ruff check schedmen tests .github
+      - name: Workflow mistakes
+        run: |
+          "$RUNNER_TEMP/tools/actionlint"
+          shellcheck .github/*.sh tests/*.sh
+      - name: Workflow security
+        run: zizmor --offline --strict-collection .github
+      - name: Secrets in any commit
+        run: |
+          "$RUNNER_TEMP/tools/gitleaks" git --redact --no-banner
+
+  python:
+    name: Python tests on ${{ matrix.system }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { system: Linux, image: ubuntu-24.04 }
+          - { system: Windows, image: windows-2025 }
+          - { system: macOS, image: macos-15 }
+    runs-on: ${{ matrix.image }}
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.14.11"
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: "26.15.1"
+      - run: |
+          python -m pip install --disable-pip-version-check --only-binary=:all: -r requirements.txt
+      - run: python -m unittest discover -s tests -t .
+        env:
+          PYTHONUTF8: "1"
+
+  pages:
+    name: Pages in ${{ matrix.browser }}
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [chromium, firefox, webkit]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    permissions:
+      contents: read
+    env:
+      BROWSER: ${{ matrix.browser }}
+      PYTHON: python
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.14.11"
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: "26.15.1"
+      - run: |
+          python -m pip install --disable-pip-version-check --only-binary=:all: -r requirements.txt
+      - run: npm ci --ignore-scripts
+        working-directory: tests/browser
+      - name: Get the browser
+        if: matrix.browser != 'chromium' # Chrome is already on this machine.
+        run: npx --no-install playwright install --with-deps "$BROWSER"
+        working-directory: tests/browser
+      - run: npx --no-install playwright test
+        working-directory: tests/browser
+        env:
+          SHOW: "1"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: failure()
+        with:
+          name: pages-${{ matrix.browser }}
+          path: tests/browser/test-results
+          retention-days: 7
+
+  speed:
+    name: Speed with 5,500 posts
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.14.11"
+      - run: |
+          python -m pip install --disable-pip-version-check --only-binary=:all: -r requirements.txt
+      - run: python -m tests.benchmark
+
+  packages:
+    name: Known vulnerabilities in packages
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: .github/tools.sh "$RUNNER_TEMP/tools" osv-scanner
+      - run: |
+          "$RUNNER_TEMP/tools/osv-scanner" scan source --config osv-scanner.toml \
+            -L requirements.txt -L tests/requirements.txt -L tests/browser/package-lock.json
+
+  container:
+    name: Docker image behind https
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: tests/container.sh
+      - run: .github/tools.sh "$RUNNER_TEMP/tools" grype
+      - name: Every known vulnerability in the image, to read
+        run: |
+          "$RUNNER_TEMP/tools/grype" schedmen:local --quiet
+      - name: Serious vulnerabilities that have a fix
+        run: |
+          "$RUNNER_TEMP/tools/grype" schedmen:local --quiet --only-fixed --fail-on high
+
+  service:
+    name: Linux service from the instructions
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.14.11"
+      - run: tests/service.sh
+
+  # The branch rules ask for this one name, so a new check above counts without touching the rules.
+  passed:
+    name: Everything passed
+    if: always()
+    needs: [code, python, pages, speed, packages, container, service]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 2
+    permissions: {}
+    steps:
+      - run: test "$RESULTS" = "success"
+        env:
+          RESULTS: ${{ join(needs.*.result, ' ') == 'success success success success success success success' && 'success' || join(needs.*.result, ' ') }}
